@@ -1,0 +1,151 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build NeoTF DLL (Windows - MinGW)",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "-f",
+                "Makefile.mingw"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/dlls"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "detail": "Build NeoTF DLL for Windows using MinGW-w64"
+        },
+        {
+            "label": "Build NeoTF DLL (Windows - Borland)",
+            "type": "shell",
+            "command": "make",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}/dlls"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "detail": "Build NeoTF DLL for Windows using Borland C++"
+        },
+        {
+            "label": "Build NeoTF DLL (Linux)",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "-f",
+                "makefile_linux"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/dlls"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "detail": "Build NeoTF DLL for Linux using GCC"
+        },
+        {
+            "label": "Clean Build (Windows - MinGW)",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "-f",
+                "Makefile.mingw",
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/dlls"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "detail": "Clean build artifacts (MinGW)"
+        },
+        {
+            "label": "Clean Build (Windows - Borland)",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/dlls"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "detail": "Clean build artifacts (Borland C++)"
+        },
+        {
+            "label": "Clean Build (Linux)",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "-f",
+                "makefile_linux",
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/dlls"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "detail": "Clean build artifacts (Linux)"
+        }
+    ]
+}

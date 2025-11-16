@@ -1,0 +1,63 @@
+#
+# NeoTF makefile for MinGW-w64
+#
+# This makefile is for building with MinGW-w64 (GCC for Windows)
+# which is more modern and easier to use with VS Code than Borland C++
+#
+
+# Compiler
+CPP = g++
+
+# Compiler flags
+# -m32: Build 32-bit binary (Half-Life is 32-bit)
+# -shared: Create DLL
+# -O2: Optimization level 2
+# -w: Suppress warnings
+CPPFLAGS = -m32 -O2 -w -DWIN32 -D_WINDOWS -DWINVER=0x0400 -D_WIN32_WINNT=0x0400
+
+# Include paths
+INCLUDES = -I../engine -I../common -I../pm_shared
+
+# Linker flags
+LDFLAGS = -m32 -shared -Wl,--add-stdcall-alias
+
+# Libraries
+LIBS = -lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -luuid -lodbc32 -lodbccp32
+
+# Output DLL name
+TARGET = ntf.dll
+
+# Object files
+OBJ = dll.o engine.o h_export.o util.o neotf.o linkfunc.o
+
+# Default target
+all: $(TARGET)
+
+# Link object files into DLL
+$(TARGET): $(OBJ)
+	$(CPP) $(LDFLAGS) -o $@ $(OBJ) $(LIBS)
+	@echo ""
+	@echo "Build complete: $(TARGET)"
+	@echo "Copy this file to your Half-Life TFC mod directory: tfc/dlls/ntf.dll"
+
+# Compile source files
+%.o: %.cpp
+	$(CPP) $(CPPFLAGS) $(INCLUDES) -c $< -o $@
+
+%.o: %.c
+	$(CPP) $(CPPFLAGS) $(INCLUDES) -c $< -o $@
+
+# Clean build artifacts
+clean:
+	-del /Q *.o *.dll 2>nul || rm -f *.o *.dll
+
+# Phony targets
+.PHONY: all clean
+
+# Dependencies (basic)
+dll.o: dll.cpp dll.h extdll.h
+engine.o: engine.cpp engine.h extdll.h
+h_export.o: h_export.cpp extdll.h
+util.o: util.cpp util.h extdll.h
+neotf.o: neotf.cpp neotf.h extdll.h
+linkfunc.o: linkfunc.cpp extdll.h
