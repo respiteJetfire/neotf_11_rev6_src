@@ -362,7 +362,7 @@ typedef struct
 
 #endif
 
-int LookupActivity( void *pmodel, entvars_t *pev, int activity )
+inline int LookupActivity( void *pmodel, entvars_t *pev, int activity )
 {
 	studiohdr_t *pstudiohdr;
 

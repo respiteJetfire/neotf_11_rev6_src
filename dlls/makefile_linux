@@ -14,7 +14,7 @@ BASEFLAGS = -Dstricmp=strcasecmp -Dstrcmpi=strcasecmp
 CPPFLAGS = ${BASEFLAGS} -m486 -O2 -w -I../engine -I../common -I../pm_shared
 
 OBJ = neotf.o \
-	dll.o engine.o h_export.o linkfunc.o util.o waypoint.o
+	dll.o engine.o h_export.o linkfunc.o util.o waypoint.o meta_api.o
 
 NeoTF_i486.so: ${OBJ}
 	${CPP} -fPIC -shared -o $@ ${OBJ} -ldl

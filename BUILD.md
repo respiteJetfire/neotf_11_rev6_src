@@ -98,6 +98,49 @@ In VS Code:
 
 4. **Output**: `ntf.dll` will be created in the `dlls/` directory
 
+### Using Microsoft Visual C++ (Single-DLL build)
+
+If you need a self-contained DLL with no MinGW runtime dependencies, build with
+MSVC using the provided CMake project. Visual Studio 2019/2022 (or the Build
+Tools package) works.
+
+1. **Install Visual Studio Build Tools** with the "Desktop development with
+   C++" workload. Ensure the 32-bit MSVC toolchain and CMake are included.
+2. **Generate the project** from the repository root:
+
+   ```powershell
+   cmake -S . -B build-msvc -G "Visual Studio 17 2022" -A Win32
+   ```
+
+   The generator must be `Win32`; Half-Life only supports 32-bit DLLs.
+
+3. **Build the Release configuration** (this uses `/MT` for a static CRT):
+
+   ```powershell
+   cmake --build build-msvc --config Release
+   ```
+
+4. **Result**: `build-msvc/dlls/Release/ntf.dll`. This DLL has no `libstdc++`
+   or `api-ms-win-crt-*` dependencies and can be dropped directly into
+   `tfc/dlls`.
+
+If you prefer to open the solution in the IDE, run the first `cmake -S ...` step
+and then open `build-msvc/NeoTF.sln` in Visual Studio. Always target the Win32
+platform before building.
+
+#### Building via VS Code tasks
+
+From VS Code Community Edition, open a **Developer PowerShell for VS** terminal
+(`Terminal → New Terminal → Select Default Profile`). Then run the build tasks:
+
+1. `Tasks: Run Task → Configure NeoTF DLL (Windows - MSVC)` – generates the
+   Win32 solution under `build-msvc/`.
+2. `Tasks: Run Task → Build NeoTF DLL (Windows - MSVC)` – builds the Release
+   target via MSVC.
+
+The output DLL is placed in `build-msvc/dlls/Release/ntf.dll`, identical to the
+manual commands above.
+
 ### Using Borland C++ 5.5 (Legacy)
 
 1. **Open Terminal in VS Code**
@@ -197,6 +240,35 @@ neotf_11_rev6_src/
 These files should be copied to your Half-Life TFC mod directory:
 - Windows: `tfc/dlls/ntf.dll`
 - Linux: `tfc/dlls/NeoTF_i486.so`
+
+### Windows Runtime Dependencies
+
+MinGW-w64 builds are dynamically linked against the GCC/CRT runtimes. Ship the
+following DLLs alongside `ntf.dll` (place them in the same folder as the DLL on
+the game server) so Metamod can load the plugin without requiring users to
+install MinGW themselves:
+
+- `libstdc++-6.dll`
+- `api-ms-win-crt-convert-l1-1-0.dll`
+- `api-ms-win-crt-heap-l1-1-0.dll`
+- `api-ms-win-crt-math-l1-1-0.dll`
+- `api-ms-win-crt-private-l1-1-0.dll`
+- `api-ms-win-crt-runtime-l1-1-0.dll`
+- `api-ms-win-crt-stdio-l1-1-0.dll`
+- `api-ms-win-crt-string-l1-1-0.dll`
+
+All of these ship with MinGW-w64 (look in your `bin/` directory). For example:
+
+```cmd
+set MINGW_BIN=C:\mingw32\bin
+copy "%MINGW_BIN%\libstdc++-6.dll" ..\tfc\dlls
+copy "%MINGW_BIN%\api-ms-win-crt-runtime-l1-1-0.dll" ..\tfc\dlls
+# repeat for the remaining DLLs
+```
+
+To automate packaging, run `dlls\package_dist.bat`. It copies `ntf.dll` and the
+required runtimes into `dist\windows\` so you can zip the folder and drop it
+into your server.
 
 ## Troubleshooting
 

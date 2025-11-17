@@ -25,11 +25,19 @@
 #include "cbase.h"
 #include "saverestore.h"
 #include <time.h>
+#include <algorithm>
 #include "../engine/shake.h"
 #include "decals.h"
 #include "player.h"
 #include "weapons.h"
 #include "gamerules.h"
+
+#ifdef min
+#undef min
+#endif
+#ifdef max
+#undef max
+#endif
 
 Vector GetGunPosition(edict_t *pEdict)
 {
@@ -361,7 +369,11 @@ DBG_AssertFunction(
 
 BOOL UTIL_GetNextBestWeapon( CBasePlayer *pPlayer, CBasePlayerItem *pCurrentWeapon )
 {
-	return g_pGameRules->GetNextBestWeapon( pPlayer, pCurrentWeapon );
+	if ( g_pGameRules )
+	{
+		return g_pGameRules->GetNextBestWeapon( pPlayer, pCurrentWeapon );
+	}
+	return FALSE;
 }
 
 // ripped this out of the engine
@@ -1187,7 +1199,7 @@ void UTIL_BloodStream( const Vector &origin, const Vector &direction, int color,
 		WRITE_COORD( direction.y );
 		WRITE_COORD( direction.z );
 		WRITE_BYTE( color );
-		WRITE_BYTE( min( amount, 255 ) );
+		WRITE_BYTE( std::min( amount, 255 ) );
 	MESSAGE_END();
 }				
 
@@ -1202,7 +1214,7 @@ void UTIL_BloodDrips( const Vector &origin, const Vector &direction, int color, 
 	if ( g_Language == LANGUAGE_GERMAN && color == BLOOD_COLOR_RED )
 		color = 0;
 
-	if ( g_pGameRules->IsMultiplayer() )
+	if ( g_pGameRules && g_pGameRules->IsMultiplayer() )
 	{
 		// scale up blood effect in multiplayer for better visibility
 		amount *= 2;
@@ -1219,7 +1231,7 @@ void UTIL_BloodDrips( const Vector &origin, const Vector &direction, int color, 
 		WRITE_SHORT( g_sModelIndexBloodSpray );				// initial sprite model
 		WRITE_SHORT( g_sModelIndexBloodDrop );				// droplet sprite models
 		WRITE_BYTE( color );								// color index into host_basepal
-		WRITE_BYTE( min( max( 3, amount / 10 ), 16 ) );		// size
+		WRITE_BYTE( std::min( std::max( 3, amount / 10 ), 16 ) );		// size
 	MESSAGE_END();
 }				
 
@@ -1393,7 +1405,7 @@ void UTIL_Ricochet( const Vector &position, float scale )
 BOOL UTIL_TeamsMatch( const char *pTeamName1, const char *pTeamName2 )
 {
 	// Everyone matches unless it's teamplay
-	if ( !g_pGameRules->IsTeamplay() )
+	if ( !g_pGameRules || !g_pGameRules->IsTeamplay() )
 		return TRUE;
 
 	// Both on a team?
@@ -2669,6 +2681,10 @@ float UTIL_TossAngleFromSpeed(Vector Origin, Vector Target, float Speed)
     float x = sqrt((Target.x - Origin.x)*(Target.x - Origin.x) + (Target.y - Origin.y)*(Target.y - Origin.y));
     float y = Target.z - Origin.z;
     float v = Speed;
+	(void)x;
+	(void)y;
+	(void)v;
+	return 0.0f;
 }
 
 float UTIL_TossSpeedFromAngle(Vector Origin, Vector Target, float Theta)

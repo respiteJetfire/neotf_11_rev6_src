@@ -1,5 +1,11 @@
-LIBRARY hl
+LIBRARY ntf
 EXPORTS
- GetEntityAPI = _GetEntityAPI
- GetNewDLLFunctions = _GetNewDLLFunctions
+ GiveFnptrsToDll
+ Meta_Init
+ Meta_Query
+ Meta_Attach
+ Meta_Detach
+ GetEntityAPI
+	GetEntityAPI2
+ GetNewDLLFunctions
 

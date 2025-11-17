@@ -18,17 +18,23 @@ CPPFLAGS = -m32 -O2 -w -DWIN32 -D_WINDOWS -DWINVER=0x0400 -D_WIN32_WINNT=0x0400
 # Include paths
 INCLUDES = -I../engine -I../common -I../pm_shared
 
+
 # Linker flags
-LDFLAGS = -m32 -shared -Wl,--add-stdcall-alias
+# -static: statically link everything possible
+# -static-libgcc -static-libstdc++ -static-libmsvcrt: statically link all runtimes
+LDFLAGS = -m32 -shared -Wl,--add-stdcall-alias -static -static-libgcc -static-libstdc++ -static-libmsvcrt
+
 
 # Libraries
-LIBS = -lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -luuid -lodbc32 -lodbccp32
+# All system libraries and runtimes are statically linked, and static CRT is forced
+LIBS = -static -static-libgcc -static-libstdc++ -static-libmsvcrt -lstdc++ -lgcc -lwinpthread -l:libcmt.a \
+	-lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -luuid -lodbc32 -lodbccp32
 
 # Output DLL name
 TARGET = ntf.dll
 
 # Object files
-OBJ = dll.o engine.o h_export.o util.o neotf.o linkfunc.o
+OBJ = dll.o engine.o h_export.o util.o neotf.o linkfunc.o hlsdk_compat.o meta_api.o
 
 # Default target
 all: $(TARGET)
@@ -61,3 +67,4 @@ h_export.o: h_export.cpp extdll.h
 util.o: util.cpp util.h extdll.h
 neotf.o: neotf.cpp neotf.h extdll.h
 linkfunc.o: linkfunc.cpp extdll.h
+meta_api.o: meta_api.cpp metamod_api.h cbase.h
