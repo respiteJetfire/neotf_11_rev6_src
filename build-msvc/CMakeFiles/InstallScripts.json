@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/Development Mods/NeoTF/neotf_11_rev6_src/build-msvc/cmake_install.cmake",
+		"D:/Development Mods/NeoTF/neotf_11_rev6_src/build-msvc/dlls/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

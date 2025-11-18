@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\Development Mods\NeoTF\neotf_11_rev6_src\build-msvc\CMakeFiles\690397ca91b32c780f3e9518bfc23506\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{7A5BAC3D-7481-32DF-9B1A-456B80437482}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

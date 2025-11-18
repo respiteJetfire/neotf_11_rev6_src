@@ -7,6 +7,7 @@
 #include "entity_state.h"
 #include "dll.h"
 #include "engine.h"
+#include <math.h>
 
 #include "neotf.h"
 
@@ -90,6 +91,11 @@ void NeoTFGameDLLInit()
    	CVAR_REGISTER(&ntf_feature_custommodels);
 
     CVAR_REGISTER(&ntf_flashgren_hurt_team);
+
+    // Ensure common sprite indices are available even without the full HLSDK runtime.
+    g_sModelIndexBloodSpray = PRECACHE_MODEL("sprites/bloodspray.spr");
+    g_sModelIndexBloodDrop = PRECACHE_MODEL("sprites/blood.spr");
+    g_sModelIndexBubbles = PRECACHE_MODEL("sprites/bubble.spr");
 
     GlyphCount = 0;
     BeaconCount = 0;
@@ -427,6 +433,7 @@ int NeoTFDispatchUse(edict_t *pEntity, edict_t *pOther)
 	 ALERT(at_console, "> %s used %s.\n", STRING(pOther->v.classname), STRING(pEntity->v.classname));
     return 0;
     */
+    return 0;
 }
 
 int NeoTFDispatchTouch(edict_t *pEntity, edict_t *pOther)
@@ -466,9 +473,9 @@ int NeoTFDispatchTouch(edict_t *pEntity, edict_t *pOther)
     	NeoTFLRLaunchBuild(pOther, pEntity);
     }
 
-	if(FStrEq(STRING(pEntity->v.classname), "ntf_flashgren"))
+    if(FStrEq(STRING(pEntity->v.classname), "ntf_flashgren"))
     {
-    	if(abs(pEntity->v.velocity.z) > 32)
+    	if(fabs(pEntity->v.velocity.z) > 32)
         {
         	switch ( RANDOM_LONG( 0, 2 ) )
           		{
@@ -2871,6 +2878,7 @@ bool NeoTFLRLaunchBuild(edict_t *pPlayer, edict_t *pMultigun)
 	pMultigun->v.rendermode = kRenderNormal;
 	pMultigun->v.renderfx = kRenderFxNone;
 	pMultigun->v.renderamt = 255;
+    return true;
 }
 
 bool NeoTFLRLaunchThink(edict_t *pEntity)

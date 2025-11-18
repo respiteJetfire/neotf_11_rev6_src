@@ -1,0 +1,29 @@
+{
+    "files.associations": {
+        "*.h": "c",
+        "*.cpp": "cpp"
+    },
+    "C_Cpp.default.configurationProvider": "ms-vscode.makefile-tools",
+    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.default.cppStandard": "c++98",
+    "C_Cpp.errorSquiggles": "enabled",
+    "files.exclude": {
+        "**/*.o": true,
+        "**/*.obj": true,
+        "**/*.dll": false,
+        "**/*.so": false,
+        "**/*.map": true,
+        "**/*.tds": true
+    },
+    "search.exclude": {
+        "**/*.o": true,
+        "**/*.obj": true,
+        "**/*.map": true,
+        "**/*.tds": true
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,
+    "files.eol": "\n",
+    "makefile.extensionOutputFolder": "./.vscode",
+    "terminal.integrated.shell.windows": "cmd.exe"
+}

@@ -1,0 +1,29 @@
+# Build artifacts
+*.o
+*.obj
+*.dll
+*.so
+*.map
+*.tds
+*.exe
+
+# VS Code
+.vscode/.browse.c_cpp.db*
+.vscode/ipch/
+
+# Temporary files
+*~
+*.bak
+*.tmp
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+*.suo
+*.user
+*.sdf
+*.opensdf

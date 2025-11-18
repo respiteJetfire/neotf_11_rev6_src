@@ -17,6 +17,7 @@ INCLUDES = -I..\engine -I..\common -I..\pm_shared
 
 OBJ =   dll.obj engine.obj h_export.obj util.obj \
         neotf.obj
+		meta_api.obj
 
 
 ntf.dll:    ${OBJ} linkfunc.obj
@@ -27,6 +28,9 @@ ntf.dll:    ${OBJ} linkfunc.obj
 
 linkfunc.obj:	linkfunc.cpp
 	${CPP} ${DEBUG} ${INCLUDES} -u- -o$@ -c linkfunc.cpp
+
+meta_api.obj: meta_api.cpp
+	${CPP} ${DEBUG} ${INCLUDES} -o$@ -c meta_api.cpp
 
 clean:
 	-del *.obj

@@ -43,8 +43,10 @@ void GameDLLInit( void )
 
 int DispatchSpawn( edict_t *pent )
 {
-if(!NeoTFDispatchSpawn(pent))
+int neoResult = NeoTFDispatchSpawn(pent);
+if(!neoResult)
    return (*other_gFunctionTable.pfnSpawn)(pent);
+return neoResult;
 }
 
 void DispatchThink( edict_t *pent )
@@ -306,9 +308,8 @@ const char *Cmd_Argv( int argc )
     {
     	if(argc==0) return &ModCmd.Argv1[0];
         if(argc==1) return &ModCmd.Argv2[0];
-    }
-    else
-		return (*g_engfuncs.pfnCmd_Argv)(argc);
+   }
+   return (*g_engfuncs.pfnCmd_Argv)(argc);
 }
 
 int Cmd_Argc( void )
@@ -418,6 +419,25 @@ extern "C" EXPORT int GetEntityAPI( DLL_FUNCTIONS *pFunctionTable, int interface
    }
 
    return TRUE;
+}
+
+
+#ifdef __BORLANDC__
+int EXPORT GetEntityAPI2( DLL_FUNCTIONS *pFunctionTable, int *interfaceVersion )
+#else
+extern "C" EXPORT int GetEntityAPI2( DLL_FUNCTIONS *pFunctionTable, int *interfaceVersion )
+#endif
+{
+   if ( !pFunctionTable || !interfaceVersion )
+      return FALSE;
+
+   if ( *interfaceVersion != INTERFACE_VERSION )
+   {
+      *interfaceVersion = INTERFACE_VERSION;
+      return FALSE;
+   }
+
+   return GetEntityAPI( pFunctionTable, *interfaceVersion );
 }
 
 
